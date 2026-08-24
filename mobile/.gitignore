@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Netlify CLI local link state (machine-specific, not shared)
+.netlify/
+
 # Native
 .kotlin/
 *.orig.*
