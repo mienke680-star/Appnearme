@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Nearby",
+    "slug": "nearby-business-directory",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "nearby",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E4F0EA",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nearby.directory",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Nearby uses your location to show businesses near you and let you search a specific area."
+      }
+    },
+    "android": {
+      "package": "com.nearby.directory",
+      "adaptiveIcon": {
+        "backgroundColor": "#0E6973",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Nearby uses your location to show businesses near you and let you search a specific area."
+        }
+      ]
+    ]
+  }
+}
