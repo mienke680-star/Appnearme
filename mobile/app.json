@@ -7,7 +7,7 @@
     "icon": "./assets/icon.png",
     "scheme": "nearby",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#E4F0EA",
+    "backgroundColor": "#FAFBF8",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.nearby.directory",
@@ -18,7 +18,7 @@
     "android": {
       "package": "com.nearby.directory",
       "adaptiveIcon": {
-        "backgroundColor": "#0E6973",
+        "backgroundColor": "#163B2A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

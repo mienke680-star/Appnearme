@@ -12,7 +12,7 @@ import { Button, TextField } from '../../components';
 import { AnimatedPressable } from '../../components/AnimatedPressable';
 import { FadeSlideIn } from '../../components/FadeSlideIn';
 import { useAuth } from '../../context/AuthContext';
-import { colors, radius, spacing, type } from '../../theme';
+import { colors, radius, shadow, spacing, type } from '../../theme';
 import type { UserType } from '../../types';
 import { AnimatedAuthBackground } from './AnimatedAuthBackground';
 
@@ -44,7 +44,7 @@ function SegmentedToggle<T extends string>({
             <Text
               style={[
                 type.bodyMedium,
-                { color: selected ? colors.deepTeal : colors.textSecondary },
+                { color: selected ? colors.brandDark : colors.textSecondary },
               ]}
             >
               {opt.label}
@@ -206,11 +206,11 @@ const styles = StyleSheet.create({
   wordmark: {
     fontFamily: type.display.fontFamily,
     fontSize: 44,
-    color: colors.white,
+    color: colors.brandDark,
   },
   tagline: {
     ...type.bodyLg,
-    color: colors.mist,
+    color: colors.textSecondary,
     marginTop: spacing.xxs,
     textAlign: 'center',
   },
@@ -220,6 +220,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     marginTop: 'auto',
     gap: spacing.xs,
+    ...shadow.raised,
   },
   segmentWrap: {
     flexDirection: 'row',
@@ -236,7 +237,7 @@ const styles = StyleSheet.create({
   },
   segmentSelected: {
     backgroundColor: colors.white,
-    shadowColor: colors.ink,
+    shadowColor: colors.textPrimary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,

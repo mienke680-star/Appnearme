@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
   StyleSheet,
@@ -32,16 +32,27 @@ const DEFAULT_FILTERS: SearchFilters = {
 
 type Props = NativeStackScreenProps<SearchStackParamList, 'Search'>;
 
-export function SearchScreen({ navigation }: Props) {
+export function SearchScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const { searchBusinesses, getPhotos, toggleSaved, isSaved, areas } = useAppData();
   const location = useNearbyLocation();
 
-  const [filters, setFilters] = useState<SearchFilters>(DEFAULT_FILTERS);
+  const initialCategory = route.params?.initialCategory as SearchFilters['category'] | undefined;
+  const [filters, setFilters] = useState<SearchFilters>(
+    initialCategory ? { ...DEFAULT_FILTERS, category: initialCategory } : DEFAULT_FILTERS,
+  );
   const [sheetVisible, setSheetVisible] = useState(false);
 
   const patchFilters = (patch: Partial<SearchFilters>) => setFilters((f) => ({ ...f, ...patch }));
+
+  // Re-applies when Home sends a new category shortcut into an already-mounted
+  // Explore tab (tab screens stay mounted across switches, so the useState
+  // initializer above only fires once — this keeps a second tap live too).
+  useEffect(() => {
+    if (initialCategory) patchFilters({ category: initialCategory });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialCategory]);
 
   const results = useMemo(
     () => searchBusinesses(filters, location.coords),
@@ -64,7 +75,7 @@ export function SearchScreen({ navigation }: Props) {
               value={filters.query}
               onChangeText={(query) => patchFilters({ query })}
               placeholder="Search by name, category or area"
-              placeholderTextColor={colors.slate}
+              placeholderTextColor={colors.textSecondary}
               style={[type.body, styles.searchInput]}
               accessibilityLabel="Search businesses"
               returnKeyType="search"
@@ -103,7 +114,7 @@ export function SearchScreen({ navigation }: Props) {
 
         {location.status === 'undetermined' && (
           <View style={styles.locationBanner}>
-            <Ionicons name="navigate-circle" size={20} color={colors.deepTeal} />
+            <Ionicons name="navigate-circle" size={20} color={colors.brandDark} />
             <Text style={[type.caption, styles.locationText]}>
               Enable location to sort by nearest and see distance to each business.
             </Text>
@@ -112,7 +123,7 @@ export function SearchScreen({ navigation }: Props) {
               accessibilityLabel="Enable location"
               style={styles.locationButton}
             >
-              <Text style={[type.label, { color: colors.deepTeal }]}>Enable</Text>
+              <Text style={[type.label, { color: colors.brandDark }]}>Enable</Text>
             </AnimatedPressable>
           </View>
         )}
@@ -201,7 +212,7 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: radius.pill,
-    backgroundColor: colors.deepTeal,
+    backgroundColor: colors.brandDark,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -212,7 +223,7 @@ const styles = StyleSheet.create({
     minWidth: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: colors.gold,
+    backgroundColor: colors.activeNav,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 3,
@@ -220,7 +231,7 @@ const styles = StyleSheet.create({
   filterBadgeText: {
     fontSize: 10,
     fontFamily: type.label.fontFamily,
-    color: colors.ink,
+    color: colors.textOnAccent,
   },
   chipRow: {
     marginBottom: spacing.xs,

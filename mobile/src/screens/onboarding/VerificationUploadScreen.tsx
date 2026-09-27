@@ -35,7 +35,7 @@ function UploadTile({
       <Ionicons
         name={added ? 'checkmark-circle' : 'cloud-upload-outline'}
         size={24}
-        color={added ? colors.success : colors.deepTeal}
+        color={added ? colors.success : colors.brandDark}
       />
       <View style={styles.tileText}>
         <Text style={type.bodyMedium}>{label}</Text>

@@ -9,6 +9,7 @@ import React, {
 
 import { generateId } from '../lib/id';
 import { loadJSON, saveJSON, StorageKeys } from '../lib/storage';
+import { generateUniqueUsername } from '../lib/username';
 import type { User, UserType } from '../types';
 
 // This is a MOCK auth layer standing in for Supabase Auth / Firebase Auth
@@ -98,11 +99,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       const userId = generateId('user');
+      const takenUsernames = new Set(Object.values(blob.users).map((u) => u.username));
       const user: User = {
         id: userId,
         email,
         phone: input.phone?.trim() || undefined,
         name: input.name.trim(),
+        username: generateUniqueUsername(input.name.trim(), takenUsernames),
         userType: input.userType,
         createdAt: new Date().toISOString(),
       };

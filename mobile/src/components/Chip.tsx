@@ -37,13 +37,13 @@ const styles = StyleSheet.create({
     marginRight: spacing.xs,
   },
   selected: {
-    backgroundColor: colors.deepTeal,
-    borderColor: colors.deepTeal,
+    backgroundColor: colors.activeNav,
+    borderColor: colors.activeNav,
   },
   label: {
     color: colors.textPrimary,
   },
   labelSelected: {
-    color: colors.white,
+    color: colors.textOnAccent,
   },
 });

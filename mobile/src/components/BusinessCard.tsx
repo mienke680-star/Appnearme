@@ -44,7 +44,7 @@ export function BusinessCard({
               <Image source={{ uri: photoUrl }} style={styles.image} />
             ) : (
               <View style={[styles.image, styles.imageFallback]}>
-                <Ionicons name="storefront" size={28} color={colors.deepTeal} />
+                <Ionicons name="storefront" size={28} color={colors.brandDark} />
               </View>
             )}
             {business.verified && (
@@ -86,7 +86,7 @@ export function BusinessCard({
           <Ionicons
             name={isSaved ? 'heart' : 'heart-outline'}
             size={18}
-            color={isSaved ? colors.gold : colors.white}
+            color={isSaved ? colors.activeNav : colors.white}
           />
         </AnimatedPressable>
       )}
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(10, 58, 61, 0.45)',
+    backgroundColor: 'rgba(32, 36, 32, 0.45)',
     alignItems: 'center',
     justifyContent: 'center',
   },

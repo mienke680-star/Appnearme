@@ -8,9 +8,9 @@ export type StatusTone = 'success' | 'warning' | 'danger' | 'pending';
 
 const TONE_STYLES: Record<StatusTone, { bg: string; fg: string; icon: keyof typeof Ionicons.glyphMap }> = {
   success: { bg: colors.successBg, fg: colors.success, icon: 'checkmark-circle' },
-  warning: { bg: colors.warningBg, fg: colors.amber, icon: 'time' },
+  warning: { bg: colors.warningBg, fg: colors.warning, icon: 'time' },
   danger: { bg: colors.dangerBg, fg: colors.danger, icon: 'close-circle' },
-  pending: { bg: colors.pendingBg, fg: colors.slate, icon: 'ellipsis-horizontal-circle' },
+  pending: { bg: colors.pendingBg, fg: colors.pending, icon: 'ellipsis-horizontal-circle' },
 };
 
 interface StatusPillProps {

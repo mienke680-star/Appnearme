@@ -19,7 +19,7 @@ export function EmptyState({ icon = 'search', title, message, actionLabel, onAct
   return (
     <View style={styles.wrap}>
       <View style={styles.iconWrap}>
-        <Ionicons name={icon} size={28} color={colors.deepTeal} />
+        <Ionicons name={icon} size={28} color={colors.brandDark} />
       </View>
       <Text style={[type.h3, styles.title]}>{title}</Text>
       <Text style={[type.body, styles.message]}>{message}</Text>

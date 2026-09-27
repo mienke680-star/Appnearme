@@ -63,7 +63,7 @@ export function MyListingScreen({ navigation }: Props) {
               <Image source={{ uri: photos[0].url }} style={styles.thumb} />
             ) : (
               <View style={[styles.thumb, styles.thumbFallback]}>
-                <Ionicons name="storefront" size={22} color={colors.deepTeal} />
+                <Ionicons name="storefront" size={22} color={colors.brandDark} />
               </View>
             )}
             <View style={styles.cardTopText}>

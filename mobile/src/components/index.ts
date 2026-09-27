@@ -6,6 +6,7 @@ export * from './BusinessCard';
 export * from './Button';
 export * from './Card';
 export * from './Chip';
+export * from './ComingSoon';
 export * from './ContourLine';
 export * from './EmptyState';
 export * from './PulsingRipple';

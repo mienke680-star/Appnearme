@@ -12,6 +12,14 @@ export type DetailParamList = {
   Thread: { conversationId: string };
 };
 
+// Messaging screens, for the stacks that need them: the business "Messages"
+// tab, and the personal "Profile" stack (searchers have no Messages tab —
+// see MainTabParamList — messaging lives inside Profile instead, per the
+// brief's personal nav: Home/Explore/Post/Saved/Profile).
+export type MessagingParamList = DetailParamList & {
+  ConversationsList: undefined;
+};
+
 export type ListingSetupParamList = {
   VerificationUpload: undefined;
   ListingDetails: { mode: 'onboarding' | 'edit' } | undefined;
@@ -24,16 +32,27 @@ export type SharedDetailParamList = DetailParamList;
 
 export type OnboardingStackParamList = ListingSetupParamList;
 
+export type HomeStackParamList = DetailParamList & {
+  Home: undefined;
+};
+
 export type SearchStackParamList = DetailParamList & {
-  Search: undefined;
+  Search: { initialCategory?: string } | undefined;
 };
 
-export type MessagesStackParamList = DetailParamList & {
-  ConversationsList: undefined;
+export type SavedStackParamList = DetailParamList & {
+  Saved: undefined;
 };
 
-export type AccountStackParamList = DetailParamList &
-  ListingSetupParamList & {
+export type PostStackParamList = {
+  Post: undefined;
+};
+
+// Business owners' dedicated Messages tab.
+export type MessagesStackParamList = MessagingParamList;
+
+export type AccountStackParamList = ListingSetupParamList &
+  MessagingParamList & {
     AccountHome: undefined;
   };
 
@@ -47,9 +66,27 @@ export type ListingStackParamList = ListingSetupParamList & {
   MyListing: undefined;
 };
 
+export type BusinessToolsStackParamList = {
+  BusinessTools: undefined;
+};
+
+export type CreateStackParamList = {
+  Create: undefined;
+};
+
+// Personal accounts: Home / Explore / Post / Saved / Profile (no Messages
+// tab — see MessagingParamList above). Business accounts: Home(=ListingTab)
+// / Business / Create+ / Messages / Profile. Both sets of keys live in one
+// ParamList; RootNavigator/MainTabNavigator render only the 5 that apply to
+// the signed-in account's role.
 export type MainTabParamList = {
+  HomeTab: undefined;
   SearchTab: undefined;
+  PostTab: undefined;
+  SavedTab: undefined;
   ListingTab: undefined;
+  BusinessTab: undefined;
+  CreateTab: undefined;
   MessagesTab: undefined;
   AccountTab: undefined;
 };

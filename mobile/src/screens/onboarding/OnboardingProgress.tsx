@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dotFilled: {
-    backgroundColor: colors.deepTeal,
+    backgroundColor: colors.brandDark,
   },
   dotText: {
     color: colors.textSecondary,
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   lineFilled: {
-    backgroundColor: colors.deepTeal,
+    backgroundColor: colors.brandDark,
   },
   stepLabel: {
     color: colors.textSecondary,

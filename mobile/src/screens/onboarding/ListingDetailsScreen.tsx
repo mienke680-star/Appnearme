@@ -102,8 +102,8 @@ export function ListingDetailsScreen({ navigation, route }: Props) {
             accessibilityLabel="Add photo"
             style={styles.addPhotoTile}
           >
-            <Ionicons name="add" size={22} color={colors.deepTeal} />
-            <Text style={[type.caption, { color: colors.deepTeal }]}>Add photo</Text>
+            <Ionicons name="add" size={22} color={colors.brandDark} />
+            <Text style={[type.caption, { color: colors.brandDark }]}>Add photo</Text>
           </AnimatedPressable>
         </ScrollView>
 
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: 'rgba(10, 58, 61, 0.6)',
+    backgroundColor: 'rgba(32, 36, 32, 0.6)',
     alignItems: 'center',
     justifyContent: 'center',
   },

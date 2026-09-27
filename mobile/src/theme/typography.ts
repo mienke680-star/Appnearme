@@ -1,9 +1,11 @@
 // Font families are registered via useFonts() in App.tsx using @expo-google-fonts.
-// Fraunces = display/headings ("trusted local guide" warmth). Inter = body/UI.
+// Plus Jakarta Sans = display/headings (modern, geometric, premium-but-friendly —
+// the "young but not childish tech brand" feel from the rebrand brief).
+// Inter = body/UI, unchanged.
 export const fontFamily = {
-  displayRegular: 'Fraunces_500Medium',
-  displaySemiBold: 'Fraunces_600SemiBold',
-  displayItalic: 'Fraunces_500Medium_Italic',
+  displayMedium: 'PlusJakartaSans_500Medium',
+  displaySemiBold: 'PlusJakartaSans_600SemiBold',
+  displayBold: 'PlusJakartaSans_700Bold',
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodySemiBold: 'Inter_600SemiBold',
@@ -11,10 +13,10 @@ export const fontFamily = {
 } as const;
 
 import {
-  Fraunces_500Medium,
-  Fraunces_600SemiBold,
-  Fraunces_500Medium_Italic,
-} from '@expo-google-fonts/fraunces';
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import {
   Inter_400Regular,
   Inter_500Medium,
@@ -23,9 +25,9 @@ import {
 } from '@expo-google-fonts/inter';
 
 export const fontsToLoad = {
-  Fraunces_500Medium,
-  Fraunces_600SemiBold,
-  Fraunces_500Medium_Italic,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
   Inter_400Regular,
   Inter_500Medium,
   Inter_600SemiBold,
@@ -34,12 +36,12 @@ export const fontsToLoad = {
 
 export const type = {
   display: {
-    fontFamily: fontFamily.displaySemiBold,
+    fontFamily: fontFamily.displayBold,
     fontSize: 32,
     lineHeight: 38,
   },
   h1: {
-    fontFamily: fontFamily.displaySemiBold,
+    fontFamily: fontFamily.displayBold,
     fontSize: 26,
     lineHeight: 32,
   },
@@ -49,7 +51,7 @@ export const type = {
     lineHeight: 27,
   },
   h3: {
-    fontFamily: fontFamily.displayRegular,
+    fontFamily: fontFamily.displaySemiBold,
     fontSize: 18,
     lineHeight: 24,
   },

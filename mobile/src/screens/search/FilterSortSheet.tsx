@@ -55,14 +55,14 @@ export function FilterSortSheet({ visible, onClose, filters, onChange, areas }: 
                 <Ionicons
                   name={opt.icon}
                   size={18}
-                  color={selected ? colors.deepTeal : colors.textSecondary}
+                  color={selected ? colors.brandDark : colors.textSecondary}
                 />
                 <Text
                   style={[type.bodyMedium, styles.optionLabel, selected && styles.optionLabelSelected]}
                 >
                   {opt.label}
                 </Text>
-                {selected && <Ionicons name="checkmark" size={18} color={colors.deepTeal} />}
+                {selected && <Ionicons name="checkmark" size={18} color={colors.brandDark} />}
               </AnimatedPressable>
             );
           })}
@@ -78,7 +78,7 @@ export function FilterSortSheet({ visible, onClose, filters, onChange, areas }: 
           <Switch
             value={filters.verifiedOnly}
             onValueChange={(v) => onChange({ verifiedOnly: v })}
-            trackColor={{ true: colors.midTeal, false: colors.border }}
+            trackColor={{ true: colors.activeNav, false: colors.border }}
             thumbColor={colors.white}
             accessibilityLabel="Verified only"
           />
@@ -127,7 +127,7 @@ export function FilterSortSheet({ visible, onClose, filters, onChange, areas }: 
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(10, 58, 61, 0.4)',
+    backgroundColor: 'rgba(32, 36, 32, 0.4)',
   },
   sheet: {
     backgroundColor: colors.white,
@@ -168,15 +168,15 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   optionRowSelected: {
-    borderColor: colors.deepTeal,
-    backgroundColor: colors.backgroundMuted,
+    borderColor: colors.activeNav,
+    backgroundColor: colors.successBg,
   },
   optionLabel: {
     flex: 1,
     color: colors.textPrimary,
   },
   optionLabelSelected: {
-    color: colors.deepTeal,
+    color: colors.brandDark,
   },
   toggleRow: {
     flexDirection: 'row',
@@ -201,14 +201,14 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   areaChipSelected: {
-    backgroundColor: colors.deepTeal,
-    borderColor: colors.deepTeal,
+    backgroundColor: colors.activeNav,
+    borderColor: colors.activeNav,
   },
   areaLabel: {
     color: colors.textPrimary,
   },
   areaLabelSelected: {
-    color: colors.white,
+    color: colors.textOnAccent,
   },
   apply: {
     marginTop: spacing.lg,

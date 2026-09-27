@@ -57,7 +57,7 @@ interface ContourLineProps {
 
 // Decorative "contour-line" motif used on business cards/profile headers —
 // draws itself in like a topographic map line, echoing the "local guide" feel.
-export function ContourLine({ width = 160, height = 60, color = colors.seafoam, delay = 0 }: ContourLineProps) {
+export function ContourLine({ width = 160, height = 60, color = colors.borderStrong, delay = 0 }: ContourLineProps) {
   return (
     <View style={{ width, height, pointerEvents: 'none' }}>
       <Svg width="100%" height="100%" viewBox="0 0 160 60">

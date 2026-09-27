@@ -17,6 +17,7 @@ import {
 import { distanceKm, type LatLng } from '../lib/geo';
 import { generateId } from '../lib/id';
 import { loadJSON, saveJSON, StorageKeys } from '../lib/storage';
+import { generateUniqueUsername, slugifyUsername } from '../lib/username';
 import type {
   Business,
   BusinessCategory,
@@ -108,10 +109,12 @@ function average(nums: number[]): number {
 }
 
 function draftBusiness(ownerUserId: string): Business {
+  const id = generateId('biz');
   return {
-    id: generateId('biz'),
+    id,
     ownerUserId,
     name: '',
+    username: id.replace(/^biz_/, ''), // placeholder — regenerated from the real name in updateListingDetails
     category: 'Home Services',
     description: '',
     website: undefined,
@@ -351,7 +354,15 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     },
 
     updateListingDetails: (businessId, data) => {
-      updateBusinessFields(businessId, { ...data, listingComplete: true });
+      const patch: Partial<Business> = { ...data, listingComplete: true };
+      const current = stateRef.current.businesses.find((b) => b.id === businessId);
+      if (data.name && (!current?.username || slugifyUsername(current.name) !== slugifyUsername(data.name))) {
+        const taken = new Set(
+          stateRef.current.businesses.filter((b) => b.id !== businessId).map((b) => b.username),
+        );
+        patch.username = generateUniqueUsername(data.name, taken);
+      }
+      updateBusinessFields(businessId, patch);
     },
 
     setBusinessPhotos: (businessId, urls) => {

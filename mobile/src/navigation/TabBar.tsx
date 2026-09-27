@@ -73,14 +73,14 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
             >
               {options.tabBarIcon?.({
                 focused,
-                color: focused ? colors.deepTeal : colors.textSecondary,
+                color: focused ? colors.brandDark : colors.textSecondary,
                 size: 22,
               })}
               <Text
                 style={[
                   type.caption,
                   styles.label,
-                  { color: focused ? colors.deepTeal : colors.textSecondary },
+                  { color: focused ? colors.brandDark : colors.textSecondary },
                   focused && styles.labelFocused,
                 ]}
               >
@@ -123,6 +123,6 @@ const styles = StyleSheet.create({
     width: INDICATOR_WIDTH,
     height: 3,
     borderRadius: radius.pill,
-    backgroundColor: colors.gold,
+    backgroundColor: colors.activeNav,
   },
 });

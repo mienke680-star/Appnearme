@@ -22,7 +22,7 @@ const navigationTheme = {
     card: colors.white,
     text: colors.textPrimary,
     border: colors.border,
-    primary: colors.deepTeal,
+    primary: colors.textLink,
   },
 };
 

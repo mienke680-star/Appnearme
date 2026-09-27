@@ -128,7 +128,7 @@ export function BusinessProfileScreen({ route, navigation }: Props) {
             </ScrollView>
           ) : (
             <View style={[styles.galleryFallback, { height: galleryHeight }]}>
-              <Ionicons name="storefront" size={40} color={colors.deepTeal} />
+              <Ionicons name="storefront" size={40} color={colors.brandDark} />
             </View>
           )}
 
@@ -154,7 +154,7 @@ export function BusinessProfileScreen({ route, navigation }: Props) {
               accessibilityLabel={saved ? 'Remove from saved' : 'Save business'}
               style={[styles.floatingButton, { top: insets.top + spacing.xs, right: spacing.md }]}
             >
-              <Ionicons name={saved ? 'heart' : 'heart-outline'} size={20} color={saved ? colors.gold : colors.white} />
+              <Ionicons name={saved ? 'heart' : 'heart-outline'} size={20} color={saved ? colors.activeNav : colors.white} />
             </AnimatedPressable>
           )}
         </View>
@@ -166,6 +166,7 @@ export function BusinessProfileScreen({ route, navigation }: Props) {
             <Text style={[type.h1, styles.name]}>{business.name}</Text>
             {business.verified && <VerifiedBadge />}
           </View>
+          <Text style={[type.bodyMedium, styles.usernameText]}>@{business.username}</Text>
           <Text style={[type.body, styles.meta]}>
             {business.category} · {business.areas.join(', ')}
           </Text>
@@ -175,7 +176,7 @@ export function BusinessProfileScreen({ route, navigation }: Props) {
 
           {isOwner && (
             <View style={styles.ownerBanner}>
-              <Text style={[type.bodyMedium, { color: colors.deepTeal }]}>This is your listing</Text>
+              <Text style={[type.bodyMedium, { color: colors.brandDark }]}>This is your listing</Text>
               <View style={styles.ownerStatusRow}>
                 <StatusPill
                   label={
@@ -241,21 +242,21 @@ export function BusinessProfileScreen({ route, navigation }: Props) {
 
           {!isOwner && (
             <View style={styles.actionRow}>
-              <PulsingRipple color={colors.gold} size={58}>
+              <PulsingRipple color={colors.brandDark} size={58}>
                 <AnimatedPressable
                   onPress={handleCall}
                   disabled={!business.phone}
                   accessibilityLabel={`Call ${business.name}`}
                   style={styles.callButton}
                 >
-                  <Ionicons name="call" size={22} color={colors.ink} />
+                  <Ionicons name="call" size={22} color={colors.textOnAccent} />
                 </AnimatedPressable>
               </PulsingRipple>
               <Button
                 label="Message"
                 onPress={handleMessage}
                 variant="primary"
-                icon={<Ionicons name="chatbubble-ellipses" size={17} color={colors.white} />}
+                icon={<Ionicons name="chatbubble-ellipses" size={17} color={colors.buttonPrimaryText} />}
                 style={styles.messageButton}
               />
             </View>
@@ -327,7 +328,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: 'rgba(10, 58, 61, 0.45)',
+    backgroundColor: 'rgba(32, 36, 32, 0.45)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -343,6 +344,10 @@ const styles = StyleSheet.create({
   name: {
     color: colors.textPrimary,
     flexShrink: 1,
+  },
+  usernameText: {
+    color: colors.textLink,
+    marginTop: 1,
   },
   meta: {
     color: colors.textSecondary,
@@ -388,7 +393,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: colors.gold,
+    backgroundColor: colors.buttonPrimaryBg,
     alignItems: 'center',
     justifyContent: 'center',
   },

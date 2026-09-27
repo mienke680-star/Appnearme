@@ -1,3 +1,4 @@
+import { slugifyUsername } from '../lib/username';
 import type {
   Business,
   BusinessCategory,
@@ -407,6 +408,7 @@ export const MOCK_BUSINESSES: Business[] = businessSeeds.map((seed) => {
     id: seed.id,
     ownerUserId: `owner-${seed.id}`,
     name: seed.name,
+    username: slugifyUsername(seed.name),
     category: seed.category,
     description: seed.description,
     website: seed.website,

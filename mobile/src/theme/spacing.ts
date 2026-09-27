@@ -18,14 +18,14 @@ export const radius = {
 
 export const shadow = {
   card: {
-    shadowColor: '#0A3A3D',
+    shadowColor: '#202420',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.08,
     shadowRadius: 16,
     elevation: 3,
   },
   raised: {
-    shadowColor: '#0A3A3D',
+    shadowColor: '#202420',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.14,
     shadowRadius: 24,

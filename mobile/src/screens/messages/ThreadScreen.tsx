@@ -110,7 +110,7 @@ export function ThreadScreen({ route, navigation }: Props) {
             value={draft}
             onChangeText={setDraft}
             placeholder="Type a message"
-            placeholderTextColor={colors.slate}
+            placeholderTextColor={colors.textSecondary}
             style={[type.body, styles.input]}
             multiline
             accessibilityLabel="Message text"
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: radius.sm,
   },
   bubbleMine: {
-    backgroundColor: colors.deepTeal,
+    backgroundColor: colors.brandDark,
     borderBottomRightRadius: radius.sm,
   },
   bubbleTextTheirs: {
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: colors.deepTeal,
+    backgroundColor: colors.brandDark,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -4,18 +4,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { Ionicons } from '@expo/vector-icons';
-import {
-  AnimatedPressable,
-  AnimatedScreen,
-  Avatar,
-  BusinessCard,
-  Button,
-  EmptyState,
-  StatusPill,
-} from '../../components';
+import { AnimatedPressable, AnimatedScreen, Avatar, Button, StatusPill } from '../../components';
 import { useAppData } from '../../context/AppDataContext';
 import { useAuth } from '../../context/AuthContext';
-import { timeAgo } from '../../lib/date';
+import { formatDate } from '../../lib/date';
 import { colors, radius, spacing, type } from '../../theme';
 import type { AccountStackParamList } from '../../navigation/types';
 
@@ -32,7 +24,7 @@ function SettingsRow({
 }) {
   return (
     <AnimatedPressable onPress={onPress} scaleTo={0.98} accessibilityLabel={label} style={styles.settingsRow}>
-      <Ionicons name={icon} size={19} color={colors.deepTeal} />
+      <Ionicons name={icon} size={19} color={colors.brandDark} />
       <Text style={[type.bodyMedium, styles.settingsRowLabel]}>{label}</Text>
       <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
     </AnimatedPressable>
@@ -41,64 +33,29 @@ function SettingsRow({
 
 function SearcherAccount({ navigation }: Props) {
   const { user } = useAuth();
-  const { getSavedBusinesses, getPhotos, getConversationsForSearcher, getBusinessById, getLastMessage } =
-    useAppData();
   if (!user) return null;
-
-  const saved = getSavedBusinesses(user.id);
-  const recentConversations = getConversationsForSearcher(user.id).slice(0, 3);
 
   return (
     <>
-      <Text style={[type.h2, styles.sectionTitle]}>Saved businesses</Text>
-      {saved.length === 0 ? (
-        <EmptyState
-          icon="heart-outline"
-          title="Nothing saved yet"
-          message="Tap the heart on a business card to save it here for later."
-        />
-      ) : (
-        saved.map((business, i) => (
-          <BusinessCard
-            key={business.id}
-            business={business}
-            photoUrl={getPhotos(business.id)[0]?.url}
-            index={i}
-            onPress={() => navigation.navigate('BusinessProfile', { businessId: business.id })}
-          />
-        ))
-      )}
+      <Text style={[type.h2, styles.sectionTitle]}>Activity</Text>
+      <SettingsRow
+        icon="chatbubble-ellipses-outline"
+        label="Messages"
+        onPress={() => navigation.navigate('ConversationsList')}
+      />
+      <SettingsRow
+        icon="heart-outline"
+        label="Saved"
+        onPress={() => navigation.getParent()?.navigate('SavedTab' as never)}
+      />
 
-      <Text style={[type.h2, styles.sectionTitle]}>Recent messages</Text>
-      {recentConversations.length === 0 ? (
-        <Text style={[type.body, styles.mutedText]}>Your message history will show up here.</Text>
-      ) : (
-        recentConversations.map((c) => {
-          const business = getBusinessById(c.businessId);
-          const last = getLastMessage(c.id);
-          return (
-            <AnimatedPressable
-              key={c.id}
-              onPress={() => navigation.navigate('Thread', { conversationId: c.id })}
-              style={styles.settingsRow}
-              accessibilityLabel={`Conversation with ${business?.name ?? 'business'}`}
-            >
-              <Avatar name={business?.name ?? '?'} isBusiness size={32} />
-              <View style={styles.messagePreviewText}>
-                <Text style={type.bodyMedium} numberOfLines={1}>
-                  {business?.name ?? 'Business'}
-                </Text>
-                {!!last && (
-                  <Text style={[type.caption, styles.mutedText]} numberOfLines={1}>
-                    {last.text}
-                  </Text>
-                )}
-              </View>
-              {!!last && <Text style={[type.caption, styles.mutedText]}>{timeAgo(last.createdAt)}</Text>}
-            </AnimatedPressable>
-          );
-        })
-      )}
+      <Text style={[type.h2, styles.sectionTitle]}>About you</Text>
+      <View style={styles.card}>
+        <View style={styles.summaryRow}>
+          <Text style={[type.body, styles.mutedText]}>Member since</Text>
+          <Text style={type.bodyMedium}>{formatDate(user.createdAt)}</Text>
+        </View>
+      </View>
     </>
   );
 }
@@ -204,6 +161,7 @@ export function AccountHomeScreen(props: Props) {
           <Avatar name={user.name} size={56} isBusiness={user.userType === 'business_owner'} />
           <View style={styles.headerText}>
             <Text style={[type.h2, styles.headerName]}>{user.name}</Text>
+            <Text style={[type.bodyMedium, styles.username]}>@{user.username}</Text>
             <Text style={[type.caption, styles.mutedText]}>{user.email}</Text>
           </View>
         </View>
@@ -238,6 +196,9 @@ const styles = StyleSheet.create({
   },
   headerName: {
     color: colors.textPrimary,
+  },
+  username: {
+    color: colors.textLink,
   },
   mutedText: {
     color: colors.textSecondary,
@@ -278,9 +239,6 @@ const styles = StyleSheet.create({
   settingsRowLabel: {
     flex: 1,
     color: colors.textPrimary,
-  },
-  messagePreviewText: {
-    flex: 1,
   },
   signOutButton: {
     marginTop: spacing.xl,

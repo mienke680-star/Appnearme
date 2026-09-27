@@ -33,7 +33,7 @@ function PlanCard({
     >
       <View style={styles.cardHeader}>
         <Text style={[type.h2, styles.planLabel]}>{plan.label}</Text>
-        {selected && <Ionicons name="checkmark-circle" size={22} color={colors.deepTeal} />}
+        {selected && <Ionicons name="checkmark-circle" size={22} color={colors.brandDark} />}
       </View>
       <Text style={styles.price}>
         R{plan.priceZar}
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   cardSelected: {
-    borderColor: colors.deepTeal,
+    borderColor: colors.brandDark,
     backgroundColor: colors.backgroundMuted,
   },
   cardHeader: {
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   price: {
     fontFamily: type.display.fontFamily,
     fontSize: 26,
-    color: colors.deepTeal,
+    color: colors.brandDark,
     marginTop: spacing.xxs,
   },
   priceCycle: {

@@ -64,46 +64,43 @@ function DriftingOrb({
   );
 }
 
-// Sign-in screen backdrop: a slow crossfade between two teal gradient
-// arrangements ("shimmer") plus a few soft, slowly drifting orbs — the
-// design brief's "feel alive, not static" cue for the very first screen a
-// user sees.
+// Sign-in screen backdrop for the Nearby Green rebrand. The brief is explicit
+// that green must never wash a whole screen, so this stays a light warm-white
+// canvas: a barely-there pale-mint gradient breathes in and out ("shimmer"
+// without saturation), plus a few soft, slowly drifting green/yellow-tinted
+// orbs at very low opacity — the "feel alive, not static" cue for the first
+// screen a user sees, achieved with restraint rather than a bold color wash.
 export function AnimatedAuthBackground() {
   const { width, height } = useWindowDimensions();
   const shimmer = useSharedValue(0);
 
   useEffect(() => {
     shimmer.value = withRepeat(
-      withTiming(1, { duration: 6000, easing: Easing.inOut(Easing.sin) }),
+      withTiming(1, { duration: 7000, easing: Easing.inOut(Easing.sin) }),
       -1,
       true,
     );
   }, [shimmer]);
 
   const overlayStyle = useAnimatedStyle(() => ({
-    opacity: 0.35 + shimmer.value * 0.5,
+    opacity: 0.25 + shimmer.value * 0.35,
   }));
 
   return (
     <View style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={[colors.deepTeal, colors.midTeal]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.background }]} />
       <Animated.View style={[StyleSheet.absoluteFill, overlayStyle]}>
         <LinearGradient
-          colors={[colors.midTeal, colors.deepTeal]}
-          start={{ x: 1, y: 0 }}
-          end={{ x: 0, y: 1 }}
+          colors={['#E9F8E2', colors.background]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
         />
       </Animated.View>
 
       <DriftingOrb
         size={width * 0.7}
-        color="rgba(242, 187, 22, 0.16)"
+        color="rgba(98, 225, 66, 0.10)"
         top={-height * 0.08}
         left={-width * 0.25}
         rangeX={40}
@@ -112,7 +109,7 @@ export function AnimatedAuthBackground() {
       />
       <DriftingOrb
         size={width * 0.55}
-        color="rgba(228, 240, 234, 0.18)"
+        color="rgba(255, 216, 90, 0.14)"
         top={height * 0.45}
         left={width * 0.55}
         rangeX={34}
@@ -121,7 +118,7 @@ export function AnimatedAuthBackground() {
       />
       <DriftingOrb
         size={width * 0.4}
-        color="rgba(242, 187, 22, 0.12)"
+        color="rgba(98, 225, 66, 0.08)"
         top={height * 0.72}
         left={-width * 0.1}
         rangeX={26}

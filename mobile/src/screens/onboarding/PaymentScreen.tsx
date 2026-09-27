@@ -67,7 +67,7 @@ export function PaymentScreen({ navigation, route }: Props) {
 
         {status === 'pending' && (
           <View style={styles.statusCard}>
-            <ActivityIndicator color={colors.deepTeal} />
+            <ActivityIndicator color={colors.brandDark} />
             <Text style={[type.bodyMedium, styles.processingText]}>Processing your payment…</Text>
             <Text style={[type.caption, styles.summaryHint]}>
               PayFast sends an ITN webhook to confirm the transaction — this usually takes a few

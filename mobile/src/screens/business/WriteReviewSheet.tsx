@@ -70,7 +70,7 @@ export function WriteReviewSheet({ visible, businessName, onClose, onSubmit }: W
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(10, 58, 61, 0.4)',
+    backgroundColor: 'rgba(32, 36, 32, 0.4)',
   },
   sheet: {
     backgroundColor: colors.white,

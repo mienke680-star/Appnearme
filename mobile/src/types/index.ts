@@ -5,6 +5,7 @@ export interface User {
   email: string;
   phone?: string;
   name: string;
+  username: string; // Nearby ID, e.g. "@thandiwe" — shown as @username on the profile
   userType: UserType;
   createdAt: string;
 }
@@ -68,6 +69,7 @@ export interface Business {
   id: string;
   ownerUserId: string;
   name: string;
+  username: string; // Nearby ID, e.g. "@abcelectrical" — regenerated from the name until manually customized
   category: BusinessCategory;
   description: string;
   website?: string;

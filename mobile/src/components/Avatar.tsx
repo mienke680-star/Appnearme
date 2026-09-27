@@ -9,7 +9,9 @@ interface AvatarProps {
   isBusiness?: boolean;
 }
 
-const BG_COLORS = [colors.deepTeal, colors.midTeal, colors.amber];
+// Solid, saturated dark tones that all support white initials on top —
+// nearbyGreen/highlightYellow are excluded since they need dark text instead.
+const BG_COLORS = [colors.brandDark, '#2C6B4F', colors.textPrimary];
 
 function colorForName(name: string): string {
   let hash = 0;
@@ -25,7 +27,7 @@ function initialsFor(name: string): string {
 }
 
 export function Avatar({ name, size = 40, isBusiness }: AvatarProps) {
-  const bg = isBusiness ? colors.deepTeal : colorForName(name);
+  const bg = isBusiness ? colors.brandDark : colorForName(name);
   return (
     <View
       style={[

@@ -41,7 +41,7 @@ export function OnboardingNavigator() {
   if (!business) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator color={colors.deepTeal} />
+        <ActivityIndicator color={colors.brandDark} />
       </View>
     );
   }

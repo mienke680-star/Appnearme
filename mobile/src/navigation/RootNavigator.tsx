@@ -11,7 +11,7 @@ import { OnboardingNavigator } from './OnboardingNavigator';
 function LoadingScreen() {
   return (
     <View style={styles.loading}>
-      <ActivityIndicator color={colors.deepTeal} size="large" />
+      <ActivityIndicator color={colors.brandDark} size="large" />
     </View>
   );
 }
