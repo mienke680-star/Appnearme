@@ -41,7 +41,7 @@ export function SavedScreen({ navigation }: Props) {
         )}
         ListEmptyComponent={
           <EmptyState
-            icon="heart-outline"
+            pinnPose="happy"
             title="Nothing saved yet"
             message="Tap the heart on a business, product or service you want to find again."
             actionLabel="Explore Nearby"

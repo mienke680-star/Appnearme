@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { Ionicons } from '@expo/vector-icons';
-import { AnimatedPressable, AnimatedScreen, Button, StatusPill } from '../../components';
+import { AnimatedPressable, AnimatedScreen, Button, PinnImage, StatusPill } from '../../components';
 import { useAppData } from '../../context/AppDataContext';
 import { useAuth } from '../../context/AuthContext';
 import { colors, radius, spacing, type } from '../../theme';
@@ -129,7 +129,10 @@ export function VerificationUploadScreen({ navigation }: Props) {
 
         {status === 'verified' && (
           <View style={styles.statusCard}>
-            <StatusPill label="Verified" tone="success" />
+            <View style={styles.celebrateRow}>
+              <PinnImage pose="thumbsup" size="small" />
+              <StatusPill label="Verified" tone="success" />
+            </View>
             <Text style={[type.caption, styles.statusHint]}>You're verified — let's build your listing.</Text>
           </View>
         )}
@@ -208,6 +211,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     padding: spacing.md,
     marginTop: spacing.sm,
+    gap: spacing.xs,
+  },
+  celebrateRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.xs,
   },
   statusHint: {

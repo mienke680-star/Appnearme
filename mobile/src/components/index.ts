@@ -9,6 +9,7 @@ export * from './Chip';
 export * from './ComingSoon';
 export * from './ContourLine';
 export * from './EmptyState';
+export * from './PinnImage';
 export * from './PulsingRipple';
 export * from './ScreenHeader';
 export * from './StarRating';

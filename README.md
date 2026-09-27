@@ -96,12 +96,19 @@ a real Postgres + auth provider running (see checklist below).
   normal flow afterward, which surfaced as list rows silently overlapping a
   few seconds after mount. Worth re-checking if you upgrade
   `react-native-reanimated`.
-- **Pinn (mascot)**: not yet illustrated — the brief's reference character
-  image was never actually attached. Every Pinn moment (onboarding, empty
-  states, Ask Pinn) is built with the correct copy, placement and a
-  text/icon-only stand-in (`components/ComingSoon.tsx`'s round badge +
-  speech bubble), so dropping in the real character later is a single
-  component swap, not a redesign. See **Roadmap** below.
+- **Pinn (mascot)**: illustrated — the official reference sheet
+  (`docs/pinn/pinn-character-reference.png`) is now in the repo. Five poses
+  are cropped straight out of it into `mobile/assets/pinn/` (happy bust,
+  wave, neutral front view, thumbs-up, walking) and rendered through
+  `components/PinnImage.tsx`, which is the only place a pose name maps to
+  an image file — never regenerate or redraw Pinn; if a new pose is needed,
+  it has to come from another official reference sheet cropped the same
+  way. Live today in `ComingSoon.tsx` (Post/Business/Create/Ask Pinn),
+  the brief's specific empty-state moments (`EmptyState`'s `pinnPose` prop —
+  Explore no-results, Saved empty, Messages/inbox empty), and small
+  celebration touches on the verification/subscription "active" status
+  cards. Sizing follows the brief's small/medium/large rules
+  (`PinnImage`'s `size` prop).
 
 ## Architecture (mobile)
 
@@ -180,7 +187,7 @@ matches the brief today without pretending something works that doesn't.
 | Monetization tiers (Free/Pro) | ⬜ Not started — the existing Local/Growth/Region plans are about *search placement*, not a Pro feature tier. |
 | Safety & reporting (block/report) | ⬜ Not started. |
 | Deep links / shareable profile previews | ⬜ Not started — `scheme: "nearby"` is registered in `app.json` but nothing generates or handles a shareable link yet. |
-| Pinn illustrated mascot | ⬜ **Blocked on the reference art** — the brief describes it as attached but no image came through this pass. Every Pinn moment is built with correct copy/placement and a text/icon stand-in; see Design system above. |
+| Pinn illustrated mascot | ✅ Done — the reference sheet arrived in a follow-up message; 5 poses are cropped and wired in. Only the 3 poses shown in the reference sheet as full-body ("wave", "front", "thumbsup"/"walk") exist — more poses (e.g. a literal "thinking" or "map" pose called for in a couple of brief moments) need another official reference sheet, not new art generated here. See Design system above. |
 
 ## What's mocked vs. real
 

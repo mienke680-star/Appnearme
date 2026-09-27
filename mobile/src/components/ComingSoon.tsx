@@ -1,28 +1,25 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, spacing, type } from '../theme';
+import { PinnImage, type PinnPose } from './PinnImage';
 
 interface ComingSoonProps {
   title: string;
   /** Written as Pinn's own voice — conversational, first person. */
   pinnSays: string;
   detail?: string;
+  pose?: PinnPose;
 }
 
 // Placeholder for a brief-specified feature that isn't built yet (needs a
 // data model / backend this pass deliberately doesn't add — see the
-// "Business"/"Create+"/"Post" tabs). Structured as a Pinn moment — a round
-// badge standing in for the character (no illustrated mascot yet, per
-// product decision) plus a speech-bubble line in Pinn's voice — so dropping
-// in the real artwork later is a one-component swap, not a redesign.
-export function ComingSoon({ title, pinnSays, detail }: ComingSoonProps) {
+// "Business"/"Create+"/"Post" tabs). A Pinn moment: the character plus a
+// speech-bubble line in Pinn's voice.
+export function ComingSoon({ title, pinnSays, detail, pose = 'wave' }: ComingSoonProps) {
   return (
     <View style={styles.wrap}>
-      <View style={styles.badge}>
-        <Ionicons name="location" size={26} color={colors.textOnAccent} />
-      </View>
+      <PinnImage pose={pose} size="medium" style={styles.badge} />
       <Text style={[type.h2, styles.title]}>{title}</Text>
       <View style={styles.bubble}>
         <Text style={[type.bodyMedium, styles.bubbleText]}>{pinnSays}</Text>
@@ -44,12 +41,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xxl,
   },
   badge: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.activeNav,
-    alignItems: 'center',
-    justifyContent: 'center',
     marginBottom: spacing.md,
   },
   title: {

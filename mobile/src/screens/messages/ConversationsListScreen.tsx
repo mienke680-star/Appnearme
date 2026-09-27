@@ -79,11 +79,11 @@ export function ConversationsListScreen({ navigation }: Props) {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListEmptyComponent={
           <EmptyState
-            icon="chatbubbles"
-            title="No conversations yet"
+            pinnPose="wave"
+            title={isBusinessOwner ? "You're ready!" : 'No conversations yet'}
             message={
               isBusinessOwner
-                ? 'When a searcher messages your business, the conversation will show up here.'
+                ? 'New customer enquiries will appear here as soon as a searcher messages your business.'
                 : 'Message a business from its profile to start a conversation.'
             }
           />

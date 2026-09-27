@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, type } from '../theme';
 import { Button } from './Button';
+import { PinnImage, type PinnPose } from './PinnImage';
 
 interface EmptyStateProps {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -11,16 +12,25 @@ interface EmptyStateProps {
   message: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** Set for the specific empty states the brief calls out (no search
+   * results, saved is empty, inbox is empty) — leave unset for a generic
+   * empty state (e.g. "no reviews yet" on one business) that isn't really
+   * a dedicated Pinn moment. */
+  pinnPose?: PinnPose;
 }
 
 // Every empty list in the app should explain what to do next, never just a
 // blank screen — this is the one place that copy lives.
-export function EmptyState({ icon = 'search', title, message, actionLabel, onAction }: EmptyStateProps) {
+export function EmptyState({ icon = 'search', title, message, actionLabel, onAction, pinnPose }: EmptyStateProps) {
   return (
     <View style={styles.wrap}>
-      <View style={styles.iconWrap}>
-        <Ionicons name={icon} size={28} color={colors.brandDark} />
-      </View>
+      {pinnPose ? (
+        <PinnImage pose={pinnPose} size="medium" style={styles.pinn} />
+      ) : (
+        <View style={styles.iconWrap}>
+          <Ionicons name={icon} size={28} color={colors.brandDark} />
+        </View>
+      )}
       <Text style={[type.h3, styles.title]}>{title}</Text>
       <Text style={[type.body, styles.message]}>{message}</Text>
       {actionLabel && onAction && (
@@ -43,6 +53,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundMuted,
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: spacing.md,
+  },
+  pinn: {
     marginBottom: spacing.md,
   },
   title: {

@@ -156,8 +156,8 @@ export function SearchScreen({ navigation, route }: Props) {
         }}
         ListEmptyComponent={
           <EmptyState
-            icon="business"
-            title="No businesses match yet"
+            pinnPose="happy"
+            title="Nothing that close yet"
             message={
               activeFilterCount > 0 || filters.query || filters.category !== 'All'
                 ? 'Try a wider area, fewer filters, or a different category.'
